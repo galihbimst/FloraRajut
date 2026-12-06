@@ -151,6 +151,24 @@ a {
   text-decoration: none;
 }
 
+.brand-emblem {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(199, 114, 90, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  display: block;
+}
+
 .brand-text strong {
   font-family: var(--font-display);
   font-size: 1.28rem;
@@ -357,15 +375,24 @@ a {
   background: var(--bg-card);
   border: 1px solid var(--border-linen);
   border-radius: var(--radius-lg);
-  padding: 1.2rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow-soft);
 }
 
-.hero-illustration {
+.hero-logo-frame {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(199, 114, 90, 0.25);
+  box-shadow: 0 10px 26px rgba(58, 43, 33, 0.08);
+}
+
+.hero-logo {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
 }
 
 /* About Me */
@@ -496,9 +523,15 @@ a {
 }
 
 .stitches-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
+}
+
+.stitch-card {
+  flex: 0 1 calc((100% - 2rem) / 3);
+  min-width: 240px;
 }
 
 .stitch-head {
@@ -522,12 +555,27 @@ a {
   border-radius: 6px;
 }
 
-/* 1 Video Tutorial Slot */
-.video-frame-wrapper {
+/* 5 Video Tutorial Merajut */
+.videos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.video-card {
+  flex: 0 1 calc((100% - 2.5rem) / 3);
+  min-width: 280px;
   background: var(--bg-card);
   border: 1px solid var(--border-linen);
   border-radius: var(--radius-lg);
-  padding: 1.1rem;
+  padding: 0.85rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
   box-shadow: var(--shadow-soft);
 }
 
@@ -536,26 +584,7 @@ a {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: linear-gradient(135deg, #F5EFE6 0%, #ECE4D7 100%);
-  border: 2px dashed var(--border-dashed);
-}
-
-.video-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  text-align: center;
-  padding: 1.5rem;
-}
-
-.video-placeholder h4 {
-  font-size: 1.2rem;
-  margin: 0;
-  color: var(--ink-secondary);
+  background: #1F1B18;
 }
 
 .video-player {
@@ -563,7 +592,51 @@ a {
   height: 100%;
   border: 0;
   display: block;
-  object-fit: cover;
+}
+
+.video-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0.25rem 0.15rem;
+}
+
+.video-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.video-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.video-meta h4 {
+  font-size: 1.04rem;
+  margin: 0;
+}
+
+.video-ext-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--terracotta-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.video-ext-link:hover {
+  text-decoration: underline;
 }
 
 /* Katalog */
@@ -579,8 +652,8 @@ a {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .catalog-card {
@@ -600,55 +673,35 @@ a {
 }
 
 .catalog-photo-slot {
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(145deg, #F6EFE6 0%, #EDE3D5 100%);
-  padding: 0.85rem;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-tint);
+  padding: 0.65rem;
 }
 
 .catalog-photo-slot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   border-radius: var(--radius-md);
-}
-
-.photo-placeholder {
-  width: 100%;
-  height: 100%;
-  border: 1.5px dashed var(--border-dashed);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  text-align: center;
-  padding: 1rem;
-  background: rgba(255, 253, 249, 0.55);
-}
-
-.photo-placeholder span {
-  font-weight: 600;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
 }
 
 .catalog-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.25rem 1.35rem 1.35rem;
+  padding: 1rem 1.2rem 1.25rem;
 }
 
 .catalog-body h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.12rem;
+  margin-bottom: 0.45rem;
 }
 
 .catalog-body p {
-  font-size: 0.92rem;
-  margin-bottom: 1.15rem;
+  font-size: 0.89rem;
+  margin-bottom: 1.1rem;
 }
 
 /* Order WhatsApp */
@@ -663,12 +716,24 @@ a {
 
 .order-box h2 {
   font-size: clamp(1.7rem, 3vw, 2.25rem);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.order-desc {
+  max-width: 56ch;
+  margin: 0 auto 1.65rem;
+  font-size: 1rem;
 }
 
 .order-wa-btn {
   padding: 0.95rem 2rem;
   font-size: 1rem;
+}
+
+.order-note {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
 }
 
 /* Footer */
@@ -684,6 +749,21 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.footer-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: scale(1.08);
 }
 
 .footer-inner strong {
@@ -720,7 +800,7 @@ a {
 }
 
 /* Responsive */
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   .hero-grid,
   .about-grid {
     grid-template-columns: 1fr;
@@ -735,6 +815,14 @@ a {
   .tools-grid,
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .video-card {
+    flex: 0 1 calc((100% - 1.25rem) / 2);
+  }
+
+  .stitch-card {
+    flex: 0 1 calc((100% - 1rem) / 2);
   }
 }
 
@@ -755,14 +843,30 @@ a {
     padding: 2.5rem 0 3.25rem;
   }
 
-  .tools-grid,
-  .stitches-grid,
-  .catalog-grid {
+  .tools-grid {
     grid-template-columns: 1fr;
+  }
+
+  .stitch-card {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 
   .order-box {
     padding: 2.25rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .video-card {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
   }
 }
 
